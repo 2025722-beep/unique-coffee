@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="UniqueCoffee Coffee — Premium barista equipment engineered for precision. Shop espresso machines, grinders, and specialty accessories.">
+    <title>UniqueCoffee Coffee | Precision in Every Pour</title>
+
+    <!-- Google Fonts: Hanken Grotesk for headlines, DM Sans for body text -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Hanken+Grotesk:wght@600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- ============================================
+         NAVIGATION BAR
+    ============================================ -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-logo">
+            <img src="images/logo.png" alt="Unique Coffee Logo">UNIQUE COFFEE
+        </div>
+
+        <ul class="nav-links">
+            <li><a href="#hero">HOME</a></li>
+            <li><a href="#featured" data-filter="Machines">OFFERS</a></li>
+            <li><a href="#products" data-filter="Grinders">SHOP</a></li>
+            <li><a href="#AboutUs" data-filter="About Us">ABOUT US</a></li>
+        </ul>
+
+        <!-- Navigation Actions (Cart + Hamburger for Mobile) -->
+        <div class="nav-actions">
+            <!-- Cart button shows the number of items inside -->
+            <button class="nav-cart-btn" id="cart-btn" aria-label="Open shopping cart">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <path d="M16 10a4 4 0 0 1-8 0"></path>
+                </svg>
+                <span class="cart-badge" id="cart-count">0</span>
+            </button>
+
+            <!-- Responsive Hamburger Toggle Button -->
+            <button class="nav-toggle-btn" id="menu-toggle-btn" aria-label="Toggle navigation menu" aria-expanded="false">
+                <span class="hamburger-bar"></span>
+                <span class="hamburger-bar"></span>
+                <span class="hamburger-bar"></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ============================================
+         HERO SECTION
+    ============================================ -->
+    <section class="hero" id="hero">
+        <!-- Dark overlay on top of the background image -->
+        <div class="hero-overlay"></div>
+        
+        <!-- Animated smoke effect -->
+        <div class="smoke-container">
+            <div class="smoke-particle p1"></div>
+            <div class="smoke-particle p2"></div>
+            <div class="smoke-particle p3"></div>
+            <div class="smoke-particle p4"></div>
+        </div>
+        <div class="hero-content">
+            <span class="label-caps hero-label">Engineered For The Craft</span>
+            <h1 class="hero-title">Precision in<br>Every Pour.</h1>
+            <p class="hero-subtitle">
+                Elevate your craft with engineered espresso equipment and meticulously sourced beans designed for the
+                true connoisseur.
+            </p>
+            <div class="hero-actions">
+                <a href="#products" class="btn-primary">Shop Equipment</a>
+                <a href="#featured" class="btn-secondary">Our Flagship Machine</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         FEATURED PRODUCT SECTION
+    ============================================ -->
+    <section class="featured" id="featured">
+        <div class="featured-image-col">
+            <!-- Hero product image from Stitch project -->
+            <img src="images/pproduct_charcoal.png" alt="The Aurum Pro Espresso Machine" class="featured-img">
+        </div>
+        <div class="featured-info-col">
+            <span class="label-caps featured-tag">Flagship Machine</span>
+            <h2 class="featured-title">The Aurum Pro</h2>
+            <p class="featured-desc">
+                Dual boiler precision architecture with PID temperature control and volumetric dosing. Engineered for
+                the professional barista who demands unparalleled consistency, shot after shot.
+            </p>
+
+            <!-- Technical specs list with dividers (from Stitch design spec) -->
+            <ul class="specs-list">
+                <li class="specs-item">
+                    <span class="specs-label">Boiler System</span>
+                    <span class="specs-value">Dual Boiler, 1.8L + 0.5L</span>
+                </li>
+                <li class="specs-item">
+                    <span class="specs-label">Temperature Control</span>
+                    <span class="specs-value">±0.1°C PID</span>
+                </li>
+                <li class="specs-item">
+                    <span class="specs-label">Pump Pressure</span>
+                    <span class="specs-value">9 Bar (E61 Group)</span>
+                </li>
+                <li class="specs-item">
+                    <span class="specs-label">Portafilter</span>
+                    <span class="specs-value">58mm Commercial</span>
+                </li>
+            </ul>
+
+            <div class="featured-footer">
+                <span class="price-display">$3,200.00</span>
+                <button class="btn-primary" onclick="addToCart(1)">Add to Cart</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         PRODUCT GRID SECTION
+    ============================================ -->
+    <section class="shop-section" id="products">
+        <div class="section-header">
+            <h2 class="section-title">The Collection</h2>
+            <!-- Category filter buttons -->
+            <div class="filters" id="filters">
+                <button class="filter-btn active" data-category="All">All</button>
+                <button class="filter-btn" data-category="Machines">Machines</button>
+                <button class="filter-btn" data-category="Grinders">Grinders</button>
+                <button class="filter-btn" data-category="Beans">Beans</button>
+                <button class="filter-btn" data-category="Accessories">Accessories</button>
+            </div>
+        </div>
+
+        <!-- Products will be injected here by JavaScript -->
+        <div class="product-grid" id="product-grid">
+            <p class="loading-msg">Loading collection...</p>
+        </div>
+    </section>
+
+    <!-- ============================================
+         EDITORIAL / INFO SECTION
+    ============================================ -->
+    <section class="editorial-section" id="AboutUs">
+        <div class="editorial-content">
+            <span class="label-caps">Technical Excellence</span>
+            <h2 class="editorial-title">The Science of<br>Extraction.</h2>
+            <p class="editorial-text">
+                Discover the technical specifications behind our equipment and how precision engineering translates to
+                the perfect cup. Every machine we carry is tested to exacting professional standards.
+            </p>
+        </div>
+        <!-- This image acts as the editorial visual -->
+        <div class="editorial-visual">
+            <img src="images/striking_shot_of.png" alt="Espresso machine pouring a perfect shot" class="editorial-img">
+        </div>
+
+        <!-- ── Google Maps ── -->
+        <div class="map-strip">
+            <div class="map-label">
+                <span class="label-caps">Find Us</span>
+                <p class="map-address">D02HK35 &mdash; Dublin, Ireland</p>
+
+                <ul class="map-contact-list">
+                    <li>
+                        <span class="map-contact-icon">📍</span>
+                        <span>14 Grafton Street,<br>Dublin 2, D02HK35</span>
+                    </li>
+                    <li>
+                        <span class="map-contact-icon">📞</span>
+                        <a href="tel:+35312345678">+353 1 234 5678</a>
+                    </li>
+                    <li>
+                        <span class="map-contact-icon">✉️</span>
+                        <a href="mailto:hello@uniquecoffee.ie">hello@uniquecoffee.ie</a>
+                    </li>
+                    <li>
+                        <span class="map-contact-icon">🕐</span>
+                        <span>Mon–Fri: 8:00 – 18:00<br>Sat–Sun: 9:00 – 17:00</span>
+                    </li>
+                </ul>
+            </div>
+            <div class="map-frame">
+                <iframe
+                    title="Unique Coffee location"
+                    src="https://maps.google.com/maps?q=D02HK35,Dublin,Ireland&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                    width="100%"
+                    height="100%"
+                    style="border:0;"
+                    allowfullscreen=""
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ============================================
+         FOOTER
+    ============================================ -->
+    <footer class="footer">
+        <div class="footer-main">
+
+            <!-- Brand column -->
+            <div class="footer-col footer-col--brand">
+                <div class="footer-brand">
+                    <img src="images/logo.png" alt="Unique Coffee Logo">UNIQUE COFFEE
+                </div>
+                <p class="footer-tagline">Precision in every pour.<br>Engineered for the craft.</p>
+            </div>
+
+            <!-- Shop links -->
+            <div class="footer-col">
+                <h4 class="footer-col-title">Shop</h4>
+                <ul class="footer-nav-list">
+                    <li><a href="#products">All Products</a></li>
+                    <li><a href="#products">Machines</a></li>
+                    <li><a href="#products">Grinders</a></li>
+                    <li><a href="#products">Accessories</a></li>
+                    <li><a href="#products">Gifts</a></li>
+                </ul>
+            </div>
+
+            <!-- Company links -->
+            <div class="footer-col">
+                <h4 class="footer-col-title">Company</h4>
+                <ul class="footer-nav-list">
+                    <li><a href="#AboutUs">About Us</a></li>
+                    <li><a href="#featured">Offers</a></li>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#" id="contact-us-link" onclick="openContactModal(); return false;">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <!-- Legal links -->
+            <div class="footer-col">
+                <h4 class="footer-col-title">Legal</h4>
+                <ul class="footer-nav-list">
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Use</a></li>
+                    <li><a href="#">Shipping &amp; Returns</a></li>
+                    <li><a href="#">Accessibility</a></li>
+                </ul>
+            </div>
+
+            <!-- Newsletter + Social icons column -->
+            <div class="footer-col footer-col--newsletter">
+                <h4 class="footer-col-title">Newsletter</h4>
+                <form class="footer-newsletter-form" onsubmit="return false;">
+                    <div class="footer-newsletter-input-wrap">
+                        <input
+                            type="email"
+                            id="footer-email"
+                            placeholder="Email"
+                            aria-label="Subscribe to newsletter"
+                        >
+                        <button type="submit" aria-label="Subscribe" class="footer-newsletter-btn">&#8250;</button>
+                    </div>
+                </form>
+
+                <!-- Social media icons -->
+                <div class="footer-social">
+                    <a href="#" aria-label="Facebook" class="footer-social-link">
+                        <img src="images/facebook.png" alt="Facebook" class="footer-social-icon">
+                    </a>
+                    <a href="#" aria-label="Instagram" class="footer-social-link">
+                        <img src="images/ig.png" alt="Instagram" class="footer-social-icon">
+                    </a>
+                    <a href="#" aria-label="Twitter / X" class="footer-social-link">
+                        <img src="images/twitter.png" alt="Twitter" class="footer-social-icon">
+                    </a>
+                    <a href="#" aria-label="Pinterest" class="footer-social-link">
+                        <img src="images/pinterest.png" alt="Pinterest" class="footer-social-icon">
+                    </a>
+                    <a href="#" aria-label="YouTube" class="footer-social-link">
+                        <img src="images/youtube.png" alt="YouTube" class="footer-social-icon">
+                    </a>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 Unique Coffee developed by SergioSanchezNavas. Just for coffee lovers.</p>
+        </div>
+    </footer>
+
+
+    <!-- ============================================
+         OFF-CANVAS CART PANEL
+    ============================================ -->
+    <aside class="cart-panel" id="cart-panel" aria-label="Shopping cart">
+        <div class="cart-header">
+            <h2>Your Order</h2>
+            <button class="close-btn" id="close-cart-btn" aria-label="Close cart">&times;</button>
+        </div>
+        <!-- Cart items will be rendered here by JavaScript -->
+        <div class="cart-items" id="cart-items">
+            <p class="cart-empty-msg">Your cart is empty.</p>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total-row">
+                <span>Subtotal</span>
+                <span class="price-display">$<span id="cart-total">0.00</span></span>
+            </div>
+            <p class="cart-note">Shipping & taxes calculated at checkout.</p>
+            <button class="btn-primary full-width" id="checkout-btn">Proceed to Checkout</button>
+        </div>
+    </aside>
+
+    <!-- Dark overlay: covers the page when cart or modal is open -->
+    <div class="overlay" id="overlay"></div>
+
+
+    <!-- ============================================
+         CHECKOUT MODAL — 5-Step Flow
+    ============================================ -->
+    <div class="modal" id="checkout-modal" role="dialog" aria-modal="true" aria-labelledby="co-modal-title">
+        <div class="modal-content co-modal-content">
+
+            <!-- Header: stepper + close button -->
+            <div class="co-header">
+                <div class="co-stepper" id="co-stepper">
+                    <div class="co-step active" id="co-step-dot-1"><span>1</span></div>
+                    <div class="co-step-line" id="co-line-1"></div>
+                    <div class="co-step" id="co-step-dot-2"><span>2</span></div>
+                    <div class="co-step-line" id="co-line-2"></div>
+                    <div class="co-step" id="co-step-dot-3"><span>3</span></div>
+                </div>
+                <button class="close-btn" id="close-modal-btn" aria-label="Close checkout">&times;</button>
+            </div>
+
+            <!-- ── STEP 1: Order Review ── -->
+            <div class="co-panel active" id="co-panel-1">
+                <h2 class="co-title" id="co-modal-title">Order Summary</h2>
+                <div class="co-items" id="co-items"></div>
+                <div class="co-totals">
+                    <div class="co-total-row"><span>Subtotal</span><span id="co-subtotal">€0.00</span></div>
+                    <div class="co-total-row"><span>VAT (23%)</span><span id="co-vat">€0.00</span></div>
+                    <div class="co-total-row co-total-final"><span>Total</span><span id="co-total">€0.00</span></div>
+                </div>
+                <button class="btn-primary full-width" id="co-step1-next">Continue to Details &rarr;</button>
+                <button class="btn-secondary full-width mt-sm" id="close-modal-btn-cancel">Cancel</button>
+            </div>
+
+            <!-- ── STEP 2: Customer Details ── -->
+            <div class="co-panel" id="co-panel-2">
+                <h2 class="co-title">Your Details</h2>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="co-name">Full Name</label>
+                        <input type="text" id="co-name" placeholder="John Doe" autocomplete="name">
+                    </div>
+                    <div class="form-group">
+                        <label for="co-email">Email Address</label>
+                        <input type="email" id="co-email" placeholder="john@example.com" autocomplete="email">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="co-phone">Phone <small style="text-transform:none;font-weight:400;">(digits only)</small></label>
+                    <input type="tel" id="co-phone" placeholder="0871234567" autocomplete="tel">
+                </div>
+                <div class="form-group">
+                    <label for="co-address">Shipping Address</label>
+                    <textarea id="co-address" rows="2" placeholder="123 Main Street, Dublin, Ireland" autocomplete="street-address"></textarea>
+                </div>
+                <small class="error-msg" id="co-details-error">Please fill in all fields correctly.</small>
+                <div class="co-nav">
+                    <button class="btn-secondary" id="co-step2-back">&larr; Back</button>
+                    <button class="btn-primary" id="co-step2-next">Payment &rarr;</button>
+                </div>
+            </div>
+
+            <!-- ── STEP 3: Payment ── -->
+            <div class="co-panel" id="co-panel-3">
+                <h2 class="co-title">Payment</h2>
+                <p class="co-pay-total">Total due: <strong id="co-pay-display">€0.00</strong></p>
+
+                <!-- Payment method tabs -->
+                <div class="pay-tabs">
+                    <button class="pay-tab active" data-method="card">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+                        Card
+                    </button>
+                    <button class="pay-tab" data-method="apple_pay">
+                        <svg width="16" height="20" viewBox="0 0 814 1000"><path fill="currentColor" d="M788.1 340.9c-5.8 4.5-108.2 62.2-108.2 190.5 0 148.4 130.3 200.9 134.2 202.2-.6 3.2-20.7 71.9-68.7 141.9-42.8 61.6-87.5 123.1-155.5 123.1s-85.5-39.5-164-39.5c-76 0-103.7 40.8-165.9 40.8s-105-37.5-155.5-103.8C207 723.8 163 553.1 163 392.8c0-241.9 157.8-369.9 310.5-369.9 80.3 0 147.2 52.5 197.5 52.5 48 0 122.7-55.5 214-55.5zm-105.6-152.8c37.3-44.5 64.1-106.2 64.1-167.9 0-8.3-.6-16.6-2-24.3-60.6 2.3-132.3 40.8-175.8 90.7-33.5 37.5-65.4 99.2-65.4 161.3 0 9 1.4 18 2 20.9 3.5.6 9.1 1.4 14.6 1.4 54.3 0 120.7-36.2 162.5-82.1z"/></svg>
+                        Apple Pay
+                    </button>
+                    <button class="pay-tab" data-method="google_pay">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 11.3V9H22c.1.5.2 1 .2 1.7 0 6.4-4.3 11-10.2 11-5.9 0-10-4.5-10-10S6.1 1.7 12 1.7c2.7 0 5 1 6.7 2.6L17 6c-1.3-1.2-3-2-5-2-4.1 0-7.4 3.3-7.4 7.3s3.3 7.4 7.4 7.4c3.6 0 6.1-2 6.9-4.7H12v-2.7z"/></svg>
+                        Google Pay
+                    </button>
+                </div>
+
+                <!-- Card form -->
+                <div class="pay-panel active" id="pay-panel-card">
+                    <div class="form-group">
+                        <label for="card-number">Card Number</label>
+                        <div class="card-input-wrap">
+                            <input type="text" id="card-number" placeholder="0000  0000  0000  0000" maxlength="19" autocomplete="cc-number" inputmode="numeric">
+                            <span class="card-type-icon" id="card-type-icon">💳</span>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="card-expiry">Expiry</label>
+                            <input type="text" id="card-expiry" placeholder="MM / YY" maxlength="7" autocomplete="cc-exp" inputmode="numeric">
+                        </div>
+                        <div class="form-group">
+                            <label for="card-cvv">CVV</label>
+                            <input type="text" id="card-cvv" placeholder="•••" maxlength="3" autocomplete="cc-csc" inputmode="numeric">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="card-holder">Cardholder Name</label>
+                        <input type="text" id="card-holder" placeholder="John Doe" autocomplete="cc-name">
+                    </div>
+                </div>
+
+                <!-- Apple Pay -->
+                <div class="pay-panel" id="pay-panel-apple_pay">
+                    <div class="wallet-pay-area">
+                        <p class="wallet-info">Complete your purchase securely using Touch ID or Face ID on your device.</p>
+                        <button class="apple-pay-btn" id="apple-pay-trigger">
+                            <svg width="22" height="28" viewBox="0 0 814 1000"><path fill="white" d="M788.1 340.9c-5.8 4.5-108.2 62.2-108.2 190.5 0 148.4 130.3 200.9 134.2 202.2-.6 3.2-20.7 71.9-68.7 141.9-42.8 61.6-87.5 123.1-155.5 123.1s-85.5-39.5-164-39.5c-76 0-103.7 40.8-165.9 40.8s-105-37.5-155.5-103.8C207 723.8 163 553.1 163 392.8c0-241.9 157.8-369.9 310.5-369.9 80.3 0 147.2 52.5 197.5 52.5 48 0 122.7-55.5 214-55.5zm-105.6-152.8c37.3-44.5 64.1-106.2 64.1-167.9 0-8.3-.6-16.6-2-24.3-60.6 2.3-132.3 40.8-175.8 90.7-33.5 37.5-65.4 99.2-65.4 161.3 0 9 1.4 18 2 20.9 3.5.6 9.1 1.4 14.6 1.4 54.3 0 120.7-36.2 162.5-82.1z"/></svg>
+                            Pay
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Google Pay -->
+                <div class="pay-panel" id="pay-panel-google_pay">
+                    <div class="wallet-pay-area">
+                        <p class="wallet-info">Complete your purchase securely using your saved Google Pay payment method.</p>
+                        <button class="google-pay-btn" id="google-pay-trigger">
+                            <span style="font-weight:700;font-size:15px;">
+                                <span style="color:#4285F4;">G</span><span style="color:#EA4335;">o</span><span style="color:#FBBC05;">o</span><span style="color:#4285F4;">g</span><span style="color:#34A853;">l</span><span style="color:#EA4335;">e</span>
+                            </span>
+                            &nbsp;Pay
+                        </button>
+                    </div>
+                </div>
+
+                <small class="error-msg" id="co-payment-error">Please complete the payment details.</small>
+                <div class="co-nav">
+                    <button class="btn-secondary" id="co-step3-back">&larr; Back</button>
+                    <button class="btn-primary" id="co-step3-pay">Pay Now</button>
+                </div>
+            </div>
+
+            <!-- ── STEP 4: Processing ── -->
+            <div class="co-panel" id="co-panel-4">
+                <div class="co-processing">
+                    <div class="co-spinner"></div>
+                    <p class="co-processing-text">Processing payment&hellip;</p>
+                    <p class="co-processing-sub">Please do not close this window.</p>
+                </div>
+            </div>
+
+            <!-- ── STEP 5: Success ── -->
+            <div class="co-panel" id="co-panel-5">
+                <div class="co-success">
+                    <div class="co-checkmark">
+                        <svg viewBox="0 0 52 52">
+                            <circle class="co-check-circle" cx="26" cy="26" r="25" fill="none"/>
+                            <path class="co-check-tick" fill="none" d="M14 27 l7 7 l16-16"/>
+                        </svg>
+                    </div>
+                    <h2 class="co-success-title">Order Confirmed!</h2>
+                    <p class="co-success-order">Order <strong id="co-order-num">#—</strong></p>
+                    <p class="co-success-email">Confirmation sent to<br><strong id="co-confirm-email">—</strong></p>
+
+                    <!-- Ethereal email preview link (simulation only) -->
+                    <div class="co-email-preview-wrap" id="co-email-preview-wrap" style="display:none;">
+                        <p class="co-email-preview-label">To view the order confirmation email simulation, click the following link:</p>
+                        <a id="co-email-preview-link" href="#" target="_blank" rel="noopener" class="co-email-preview-btn">
+                            View Confirmation Email &rarr;
+                        </a>
+                    </div>
+
+                    <button class="btn-primary full-width mt-sm" id="close-modal-btn-2">Done &rarr;</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+
+
+    <!-- ============================================
+         CONTACT MODAL
+    ============================================ -->
+    <div class="modal" id="contact-modal" role="dialog" aria-modal="true" aria-labelledby="contact-modal-title">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="contact-modal-title">Get in Touch</h2>
+                <button class="close-btn" id="close-contact-modal-btn" aria-label="Close contact form">&times;</button>
+            </div>
+            <p class="modal-subtitle">We'd love to hear from you. Fill in the form and we'll get back to you shortly.</p>
+
+            <form id="contact-form" novalidate>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="contact-name">Full Name</label>
+                        <input type="text" id="contact-name" name="contact-name" placeholder="John Doe" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="contact-email">Email Address</label>
+                        <input type="email" id="contact-email" name="contact-email" placeholder="john@example.com" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="contact-subject">Subject</label>
+                    <input type="text" id="contact-subject" name="contact-subject" placeholder="How can we help?" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="contact-message">Message</label>
+                    <textarea id="contact-message" name="contact-message" rows="5" placeholder="Write your message here..." required></textarea>
+                </div>
+
+                <small class="error-msg" id="contact-error">Please fill in all fields before sending.</small>
+
+                <button type="submit" class="btn-primary full-width">Send Message</button>
+                <button type="button" class="btn-secondary full-width mt-sm" id="close-contact-modal-btn-2">Cancel</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ============================================
+         NEWSLETTER MODAL
+    ============================================ -->
+    <div class="modal" id="newsletter-modal" role="dialog" aria-modal="true" aria-labelledby="newsletter-modal-title">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="newsletter-modal-title">Subscribe to Newsletter</h2>
+                <button class="close-btn" id="close-newsletter-modal-btn" aria-label="Close newsletter form">&times;</button>
+            </div>
+            <p class="modal-subtitle">Please confirm your subscription to receive updates, marketing information, and special offers from Unique Coffee.</p>
+
+            <form id="newsletter-confirm-form" novalidate>
+                <div class="form-group" style="display: flex; align-items: flex-start; gap: 10px; margin-bottom: 20px;">
+                    <input type="checkbox" id="newsletter-consent" required style="margin-top: 5px; cursor: pointer;">
+                    <label for="newsletter-consent" style="font-size: 14px; line-height: 1.5; font-weight: 400; margin-bottom: 0; cursor: pointer;">
+                        I agree to the processing of my email address for the purpose of receiving marketing information and promotional offers. I understand that my data will be handled in accordance with the Privacy Policy and that I can unsubscribe at any time.
+                    </label>
+                </div>
+
+                <small class="error-msg" id="newsletter-error">You must accept the terms to subscribe.</small>
+
+                <button type="submit" class="btn-primary full-width">Accept & Subscribe</button>
+                <button type="button" class="btn-secondary full-width mt-sm" id="close-newsletter-modal-btn-2">Cancel</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+
+</html>
